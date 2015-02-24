@@ -1,6 +1,6 @@
 This is a small git guide with three components:
 
-1) [[Creating a fork of Goma|Part1]]
+1) Creating a fork of Goma
 
 2) Pushing to your fork
 
@@ -10,4 +10,4 @@ The goal is to make this an easy to use cheat sheet.  Everyone that is actively 
 
 With that said, everyone who doesn't have a fork of Goma should at least do part 1, and also part 2 if you have new code you would like to keep. Part 3 is for when you think your changes are ready for the master.
 
-# [[Creating a fork of Goma|Part1]]
+# Creating a fork of Goma
