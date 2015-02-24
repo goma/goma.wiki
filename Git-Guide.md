@@ -10,9 +10,9 @@ This is a small git guide with three components:
 
 5) Committing changes
 
-) Pushing to your fork
+6) Pushing to your fork
 
-) Preparing for and issuing a pull request
+7) Preparing for and issuing a pull request
 
 The goal is to make this an easy to use guide.  Everyone that is actively developing Goma should have a separate/personal fork where they maintain working branches.  It is always a good idea to keep these up-to-date, just in case a machine is hacked and has to get wiped.  On top of that, if you have code that isn't ready for the master but you want someone else to take a look, then they can access your code from your fork.  
 
@@ -147,3 +147,48 @@ This will fetch the remote version of the branch and merge it with your current 
 
 This forces the push and overwrites the branch in remote_name.  Be very careful when using this.
 
+## Preparing for and issuing a pull request
+
+Any changes made to Goma must be done through a pull request on github.  This allows for another set of eyes to look at your code.  The following prepares your branch for a pull request with a cleaned-up git history.
+
+The next steps assume you have committed all changes and have at least two local branches, an up-to-date master and your working_branch.  First make a copy of the master:
+
+1) `git checkout master`
+
+2) `git branch pull_request_branch`
+
+3) `git checkout pull_request_branch`
+
+Next we will use the merge command to merge the working_branch into the pull_request_branch.  In addition, we would like for the commits from your working_branch to be "squashed" into a single commit.  There are two ways to do this.  The first is to merge and then rebase.  This gets tedious if you have lots of commits, and people have had trouble accomplishing this in the past.  The second is to merge using the squash option.  While on pull_request_branch use:
+
+4) `git merge working_branch --squash`
+
+This will merge working_branch into pull_request_branch, but it won't necessarily create a new commit.  Use:
+
+5) `git status`
+
+and double-check the staged files. Then use:
+
+6) `git commit`
+
+which will prompt you to create a commit message.  Now, let's look at the git history:
+
+7) `git log`
+
+This should show the same as the master's git log with one additional commit.  Next, push pull_request_branch to you fork:
+
+8) `git push remote_name`
+
+If you for some reason don't want to make a new remote branch in your fork, this will be one of those situations where a force push is required.  Now, you need to issue a pull request on github.
+
+9) Login to github
+
+10) Go to your fork's page and switch to pull_request_branch
+
+11) Click compare, review, and pull request
+
+12) Look over your code in github
+
+13) Click new pull request
+
+It isn't absolutely necessary, but it would be nice if you left a comment on the pull request stating how you tested your code, e.g. guts or some other benchmark problem.  After that, someone will get back to you with comments, or your code will be merged if everything looks good.
