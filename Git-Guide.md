@@ -33,8 +33,19 @@ The next steps assume step 2 returned nothing, meaning you did not set up any re
 
 3) `git remote add origin https://github.com/goma/goma.git` - This sets up a remote called origin we can grab stuff from.
 
-4) `git remote add <fork_name> https://github.com/<user_name>/goma.git` - This adds another remote called <fork_name> that points to your personal fork.  <fork_name> is a placeholder for whatever you would like to call it, and be sure to double-check the url which you can find on your fork page on github.
+4) `git remote add <remote_name> https://github.com/<user_name>/goma.git` - This adds another remote called <remote_name> that points to your personal fork.  <remote_name> is a placeholder for whatever you would like to call it, and be sure to double-check the url which you can find on your fork page on github.
 
 5) If you don't like your remote branch's local name, you can do 
-`git remote remove <fork_name>`
+`git remote remove <remote_name>`
 and the re-add with you newer, fancier name.
+
+## Pulling from a remote
+There are a few different ways to do this, but this is the easiest way I have found. 
+
+1) `git fetch <remote_name> <remote_branch>:<local_branch>`
+This will create a local copy of <remote_branch> from <remote_name> in a branch called <local_branch>.
+
+An example using what we set up from above is:
+
+`git fetch origin master:master_origin`
+This creates a local copy of the master named master_origin.  Be a little careful with this, since it will overwrite any local branch named master_origin.
