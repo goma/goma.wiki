@@ -46,7 +46,7 @@ to create a git repository with the current copy of goma.  This will also add th
 
 This shows you what remotes you have setup.
 
-The next steps assume step 2 returned nothing, meaning you did not set up any remotes prior to now.  
+The next steps assume you did not set up any remotes prior to now.  
 
 `git remote add origin https://github.com/goma/goma.git`
 
