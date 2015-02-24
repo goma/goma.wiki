@@ -161,7 +161,7 @@ The next steps assume you have committed all changes and have at least two local
 
 `git checkout pull_request_branch`
 
-Next we will use the merge command to merge the working_branch into the pull_request_branch.  In addition, we would like for the commits from your working_branch to be "squashed" into a single commit.  There are two ways to do this.  The first is to merge and then rebase.  This gets tedious if you have lots of commits, and people have had trouble accomplishing this in the past.  The second is to merge using the squash option.  While on pull_request_branch use:
+Next we will use the merge command to merge the working_branch into the pull_request_branch.  In addition, we would like for the commits from your working_branch to be "squashed" into a single commit.  There are two ways to do this.  The first is to merge and then rebase.  This gets tedious if you have lots of commits or merge conflicts, and people have had trouble accomplishing this in the past.  The second is to merge using the squash option.  While on pull_request_branch use:
 
 `git merge working_branch --squash`
 
@@ -169,7 +169,7 @@ This will merge working_branch into pull_request_branch, but it won't necessaril
 
 `git status`
 
-and double-check the staged files. Then use:
+and double-check the staged files as well as any merge conflicts. If there are conflicts, resolve them.  After the git status and possible conflict resolution, use:
 
 `git commit`
 
@@ -181,7 +181,7 @@ This should show the same as the master's git log with one additional commit.  N
 
 `git push remote_name`
 
-If you for some reason don't want to make a new remote branch in your fork, this will be one of those situations where a force push is required.  Now, you need to issue a pull request on github.
+This may be one of those situations where a force push is required if you don't like to get creative with branch names.  Now, you need to issue a pull request on github:
 
 Login to github
 
