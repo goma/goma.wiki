@@ -1,4 +1,4 @@
-This is a small git guide with three components:
+This is a small git guide with seven components:
 
 1) Creating a fork of Goma
 
@@ -14,7 +14,7 @@ This is a small git guide with three components:
 
 7) Preparing for and issuing a pull request
 
-The goal is to make this an easy to use guide.  Everyone that is actively developing Goma should have a separate/personal fork where they maintain working branches.  It is always a good idea to keep these up-to-date, just in case a machine is hacked and has to get wiped.  On top of that, if you have code that isn't ready for the master but you want someone else to take a look, then they can access your code from your fork.  
+The goal is to make this an easy to use guide.  Everyone that is actively developing Goma should have a personal fork where they maintain working branches.  It is always a good idea to keep these up-to-date, just in case a machine is hacked and has to get wiped.  On top of that, if you have code that isn't ready for the master but you want someone else to take a look, then they can access your code from your fork.  
 
 With that said, everyone who doesn't have a fork of Goma should at least do parts 1 and 2. Parts 3-6 are here for reference, but they are pretty minimal and don't provide too much insight into git's inner workings.  Part 7 is the most important, and should be the one that you reference before attempting to make changes to the master.  Hopefully, this takes some of the pain out of the process of making changes to Goma. 
 
@@ -36,9 +36,11 @@ This is kind of optional, but makes it easier to access stuff on github.  You ca
 
 1) Open a terminal and cd to where you keep your Goma git repository
 
-If you don't have a Goma git repository set up, cd to the directory where you would like keep Goma.  Use
+If you don't have a Goma git repository set up, cd to the directory where you would like keep Goma.  Use:
 
-`git clone https://github.com/goma/goma.git` to create a git repository with the current copy of goma.  This will also do step 3) for you.
+`git clone https://github.com/goma/goma.git`
+
+to create a git repository with the current copy of goma.  This will also do step 3) for you.  In your git repository directory use:
 
 2) `git remote -v`
 
@@ -61,11 +63,11 @@ This adds another remote called remote_name that points to your personal fork.  
 to remove the remote and then re-add with your newer, fancier name.
 
 ## Fetching a remote
-There are a few different ways to do this, but this is the easiest/least complicated way I have found. 
+There are a few different ways to do this, but this is the easiest way: 
 
-1) `git fetch <remote_name> <remote_branch>:<local_branch>`
+1) `git fetch remote_name remote_branch:local_branch`
 
-This will create a local copy of <remote_branch> from <remote_name> in a branch called <local_branch>.
+This will create a local copy of remote_branch from remote_name in a branch called local_branch.
 
 An example using what we set up from above is:
 
@@ -87,7 +89,7 @@ This creates a copy of new_master with the idea that it is your working branch. 
 
 Now you are on your working_branch.  Feel free to repeat this process as many times as you like, as git branches are cheap.  
 
-Typically, you would have a working branch for each separate addition you would like to make to Goma.  It is also a good idea to keep a local copy of the master for debugging purposes, and if you ever want to run Goma, you can load up the master branch instead of having to maintain a separate Goma directory.
+Typically, you would have a working branch for each separate project you would like to work on for Goma.  It is also a good idea to keep a local copy of the master for debugging purposes, and if you ever want to run Goma, you can load up the master branch instead of having to maintain a separate Goma directory.
 
 If you want to get rid of a branch, use:
 
