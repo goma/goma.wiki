@@ -2,53 +2,148 @@ This is a small git guide with three components:
 
 1) Creating a fork of Goma
 
-2) Pushing to your fork
+2) Setting up remotes
 
-3) Preparing for and issuing a pull request
+3) Fetching a remote
+
+4) Creating a local working branch
+
+5) Committing changes
+
+) Pushing to your fork
+
+) Preparing for and issuing a pull request
 
 The goal is to make this an easy to use guide.  Everyone that is actively developing Goma should have a separate/personal fork where they maintain working branches.  It is always a good idea to keep these up-to-date, just in case a machine is hacked and has to get wiped.  On top of that, if you have code that isn't ready for the master but you want someone else to take a look, then they can access your code from your fork.  
 
-With that said, everyone who doesn't have a fork of Goma should at least do part 1, and also part 2 if you have new code you would like to keep. Part 3 is for when you think your changes are ready for the master.
+With that said, everyone who doesn't have a fork of Goma should at least do parts 1 and 2. Parts 3-6 are here for reference, but they are pretty minimal and don't provide too much insight into git's inner workings.  Part 7 is the most important, and should be the one that you reference before attempting to make changes to the master.  Hopefully, this takes some of the pain out of the process of making changes to Goma. 
 
 ## Creating a fork of Goma
 
-This part will walk you through creating a fork of Goma on github, as well as setting up local changes so you can push/pull from this fork.
+This part will walk you through creating a fork of Goma on github.
 
 1) Login or make an account on github
 
 2) Go to the goma [github](https://github.com/goma.goma.git)
 
-3) Click the fork button on top right
+3) Click the fork button on top right, making sure to fork to your user name
 
-Congrats, you just forked a copy of goma and created a personal repository.  Next, let's setup your local configuration to use this fork so you can push/pull branches.
+Congrats, you just forked a copy of goma and created a personal repository.
 
 ## Setting up remote branches
-This is kind of optional, but makes things easier for accessing stuff on github.  You can skip over this if you like to type urls into the terminal over and over.
+
+This is kind of optional, but makes it easier to access stuff on github.  You can skip over this if you like to type urls into the terminal over and over.
 
 1) Open a terminal and cd to where you keep your Goma git repository
 
+If you don't have a Goma git repository set up, cd to the directory where you would like keep Goma.  Use
+
+`git clone https://github.com/goma/goma.git` to create a git repository with the current copy of goma.  This will also do step 3) for you.
+
 2) `git remote -v`
-This shows you what remotes you have setup
+
+This shows you what remotes you have setup.
 
 The next steps assume step 2 returned nothing, meaning you did not set up any remotes prior to now.  
 
 3) `git remote add origin https://github.com/goma/goma.git`
-This sets up a remote called origin we can grab stuff from.
 
-4) `git remote add <remote_name> https://github.com/<user_name>/goma.git`
-This adds another remote called <remote_name> that points to your personal fork.  <remote_name> is a placeholder for whatever you would like to call it, and be sure to double-check the url which you can find on your fork page on github.
+This sets up a remote called origin that points to the goma repository.  This is useful for keeping you local copy of the master up-to-date.
+
+4) `git remote add remote_name https://github.com/user_name/goma.git`
+
+This adds another remote called remote_name that points to your personal fork.  Be sure to double-check the url which you can find on your fork's github page.
 
 5) If you don't like your remote branch's local name, you can use
-`git remote remove <remote_name>`
-to remove the remote and then re-add with you newer, fancier name.
+
+`git remote remove remote_name`
+
+to remove the remote and then re-add with your newer, fancier name.
 
 ## Fetching a remote
 There are a few different ways to do this, but this is the easiest/least complicated way I have found. 
 
 1) `git fetch <remote_name> <remote_branch>:<local_branch>`
+
 This will create a local copy of <remote_branch> from <remote_name> in a branch called <local_branch>.
 
 An example using what we set up from above is:
 
-`git fetch origin master:master_origin`
-This creates a local copy of goma/master named master_origin.  Be a little careful with this, since it will overwrite any local branch named master_origin.
+`git fetch origin master:new_master`
+
+This creates a local copy of goma/master named new_master.  Be a little careful with this, since it will overwrite any local branch named new_master.
+
+## Creating a new local working branch
+
+1) `git checkout new_master` 
+
+This switches to your local branch new_master from above.
+
+2) `git branch working_branch`
+
+This creates a copy of new_master with the idea that it is your working branch.  That is, all changes you make will be made on this branch.
+
+3) `git checkout working_branch`
+
+Now you are on your working_branch.  Feel free to repeat this process as many times as you like, as git branches are cheap.  
+
+Typically, you would have a working branch for each separate addition you would like to make to Goma.  It is also a good idea to keep a local copy of the master for debugging purposes, and if you ever want to run Goma, you can load up the master branch instead of having to maintain a separate Goma directory.
+
+If you want to get rid of a branch, use:
+
+`git branch -d unnecessary_branch`
+
+You may have to use:
+
+`git branch -D unnecessary_branch`
+
+This should be the case if this branch wasn't fully merged into the other branches.  Be careful and make sure you really do not need that branch any more before doing this.
+
+## Committing changes
+
+After you make changes, you need to commit them.  This keeps track of all changes made in a commit log.  It is a good idea to commit often, there really is no such thing as too many commits on a working branch.  Doing this allows you to keep track of the incremental changes you make, which may help with debugging if you can narrow down the range of code causing problems.
+
+1) `git status`
+
+This shows what files have been changed on the current branch.  Before creating a commit, we need to stage the changes.  There are two ways to go about this.  The first is somewhat tedious, but allows you to be more careful about your commit:
+
+2) `git add file_name`
+
+for each file that was changed and you wish to stage for the commit.  If there are files you changed but do not wish to commit, e.g. Makefiles, use:
+
+3) `git checkout -- file_name`
+
+this will revert the file back to what it was in the last commit.  After you have staged or unstaged all of the changed files, we are ready to commit.
+
+4) `git commit`
+
+This will prompt you to enter a commit message logging what changes were made.  
+
+The second way of committing changes is less tedious.  Use:
+
+5) `git commit -a -m "Your message"`
+
+to commit all changes made.  Be careful and double-check `git status` before you run this.
+
+## Pushing to a remote
+
+This is pretty straightforward, but can get messy if you don't keep a clean git history.  You should only be pushing changes to your personal fork and should never push to the Goma repository directly.  It is a good idea to push to your fork often, likely after each new commit.  This allows you to have a remote backup, as well as use some of github's features for inspecting code.
+
+The next steps assume you have committed everything you wish to push.
+
+1) `git checkout working_branch`  
+
+where working_branch is the branch we want to push.
+
+2) `git push remote_name`
+
+This will push your current branch to an identically named branch in remote_name.  If you already have a copy of the current branch in remote_name, this will also work unless you changed the git log.  If you changed the git history/log, this may throw errors.  There are two ways to get around push errors.  The first is to use:
+
+3) `git pull remote_name remote_branch`
+
+This will fetch the remote version of the branch and merge it with your current branch.  The merge may throw conflicts.  Fix the conflicts and then push again.  The second way around this is to use:
+
+4) `git push --f remote_name`
+
+This forces the push and overwrites the branch in remote_name.  Be very careful when using this.
+
