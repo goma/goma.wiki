@@ -131,23 +131,25 @@ to commit all changes made.  Be careful and double-check `git status` before you
 
 This is pretty straightforward, but can get messy if you don't keep a clean git history.  You should only be pushing changes to your personal fork and should never push to the Goma repository directly.  It is a good idea to push to your fork often, likely after each new commit.  This allows you to have a remote backup, as well as use some of github's features for inspecting code.
 
-The next steps assume you have committed everything you wish to push.
+The next step assumes you have committed everything you wish to push.
 
-`git checkout working_branch`  
+`git push remote_name working_branch`
 
-where working_branch is the branch we want to push.
+where working_branch is the branch we want to push. This will push your working_branch to an identically named branch in remote_name.  If you already have a copy of the working_branch in remote_name, this will update that branch rather than make a new branch.  
 
-`git push remote_name`
-
-This will push your current branch to an identically named branch in remote_name.  If you already have a copy of the current branch in remote_name, this will also work unless you changed the git log.  If you changed the git history/log, this may throw errors.  There are two ways to get around push errors.  The first is to use:
+If you changed the git history/log, this may throw errors.  There are a few ways to get around push errors.  The first is to use:
 
 `git pull remote_name remote_branch`
 
-This will fetch the remote version of the branch and merge it with your current branch.  The merge may throw conflicts.  Fix the conflicts and then push again.  The second way around this is to use:
+This will fetch the remote version of the branch and merge it with your current branch.  The merge may throw conflicts.  Fix the conflicts and then push again.  
+
+If you purposefully changed the history, you could also create a new branch indicating that and push the new branch.  This is the easiest way to take care of this, and you can always delete unnecessary branches later.
+
+The last and least desirable way around this is to use:
 
 `git push --f remote_name`
 
-This forces the push and overwrites the branch in remote_name.  Be very careful when using this.
+This forces the push and overwrites the branch in remote_name.  Be very careful when using this and should be avoided unless you really, really like the branch name you came up with.
 
 ## 7) Preparing for and issuing a pull request
 
